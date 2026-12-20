@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: cultural-governance-workbench
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /healthz
+    autoDeploy: true
+    disk:
+      name: governance-workbench-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: GOVERNANCE_DATA_DIR
+        value: /var/data
+      - key: GOVERNANCE_ACCESS_PASSWORD
+        sync: false
+      - key: GOVERNANCE_SECRET_KEY
+        generateValue: true
